@@ -48,17 +48,17 @@ On the left you see the layers in the map wich are added and styled. The icon sh
 A *Tileset* is the same as *Vector Tile* source. This Vector Tile set can contain multiple layers, like roads, landuse, water. These *Data Layers* in the Vector Tiles contain geometries and attributes.  
 A *Style Layer* is a layer that is visualized on your map. We can style data layers multiple times. So one Data Layer can create multiple Style Layers. Like road_fill, road. Or we can simply not style a layer then it won't be visible.
 
-## Publish! Share Develop use
+## Publish! Share & use
 
 When you finish your style we can move on to the next step, to actually publish your map! 
 
-:arrow_forward: Go to the `Styles` tab and then click on the `Menu` of the style you want to publish. 
+:arrow_forward: Go to the `Styles` tab and then click on the `Share & use` of the style you want to publish. 
 
-:arrow_forward: Click on  > `Share, develop & use` . 
+:arrow_forward: Click on  > `Share & use` . 
 
-![](img/share.png)
+![](img/shareuse.png)
 
-Here are all the options to publish and develop your map further. 
+Here we have 2 options to publish and develop your map further. 
 
 The section `Share` gives you a url with a full working map. All hosted by Mapbox. 
 
@@ -69,10 +69,13 @@ My map url:
     https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
 
 
-At the section `Develop with this style`  there are lines of code which we will be using in the next step [[MapboxGL js part 1]]with the Mapbox-GL.js library.
+At the section `Use` there are 2 lines of code which we will be using in the next step [[MapboxGL js part 1]]with the Mapbox-GL.js library.
 
-:arrow_forward: So leave this page open for reference in the next steps. 
+* Your Access token
+* Style Url
 
-![](img/mapboxgljs.png)
+:arrow_forward: Leave this page open for the 2 url references that we need in the next step. 
+
+![](img/mapboxshareuse.png)
 
 :arrow_right: Let's go to step 1 to set-up our own web map in [[MapboxGL js part 1]]! 

@@ -14,21 +14,6 @@ We kiezen 1 huisstijl, (een bestaand project waar je aan werkt?) en gaan de kaar
 
 Enige voorkennis van HTML, CSS en JavaScript is hierbij handig.
 
-## Short outline of the workshop
-
-1. Try out [[Mapbox Studio]]
-Verander een Mapbox stijl in jouw eigen stijl!
-
-2. Develop your own web map [[mapboxGL js part 1]]
-Set-up your own web map with HTML, CSS and JS. We will use the MapboxGL JavaScript library and import the map you made in the previous step with [[Mapbox Studio]]
-
-3. Make your own custom style. [[MapboxGL js part 2]]
-Get loose from Mapbox and remove your access token to use the library at it fullest power with your own custom style! 
-
-4. Get familiair with Fonts, Extrusion and even some JavaScript interaction in [[MapboxGL js part 3]]
-
-5. Put your map online so you can show your results with the world! 
-
 ## Goal 
 
 At the end of this workshop, you will have your own web page with an interactive map based on vector tiles! Custom styled by yourself! Your web page will be hosted on Github, so you can immediately share your progress of the day with all your family and friends!
