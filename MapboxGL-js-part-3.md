@@ -11,7 +11,6 @@ From here on the steps do not contain any specific action but are just an explan
 * [Pop-up](#Get-feature-information-in-pop-up)
 * [Sprites & Icons](#sprites--icons)
 * [WebGL support](#webgl-support)
-* [Other sources to use](#other-tile-sources)
 
 :link: https://www.mapbox.com/help/glossary/    
 
@@ -141,16 +140,22 @@ The type of layer is `fill-extrusion`:
 {
     "id": "building_extrusion",
     "type": "fill-extrusion",
-    "source": "pdok",
-    "source-layer":"urban",
+    "source": "cartiqo",
+    "source-layer": "builtup",
     "maxzoom": 22,
     "minzoom": 11,
+    "filter":
+        [
+            "==",
+            "type",
+            "building"
+        ],
     "paint": {
         "fill-extrusion-height": 20,
         "fill-extrusion-color": "#f37788",
         "fill-extrusion-opacity": 0.9
     }
-}
+},
 ```
 
 :arrow_forward: Try to get one or more layers in fill-extrusion. (extrusion == 2,5D )
@@ -162,15 +167,16 @@ The best part about developing your own map is we can add our own JavaScript int
 Let's start with adding a simple mouse move action! 
 
 ```js
- //Adding hover effect
-map.on("mousemove", "admin", function(e) {
-    panel.innerHTML = e.features[0].properties.name;
-    map.setFilter("admin-hover", ["==", "name", e.features[0].properties.name]);
+
+//Adding hover effect
+map.on("mousemove", "admin", function (e) {
+    // panel.innerHTML = e.features[0].properties.name;
+    map.setFilter("admin-hover", ["==", "originalid", e.features[0].properties.originalid]);
 });
 
 // Reset the state-fills-hover layer's filter when the mouse leaves the layer.
-map.on("mouseleave", "admin", function() {
-    map.setFilter("admin-hover", ["==", "name", ""]);
+map.on("mouseleave", "admin", function () {
+    map.setFilter("admin-hover", ["==", "originalid", ""]);
 });
 ```
 
@@ -180,18 +186,19 @@ map.on("mouseleave", "admin", function() {
 We need an extra layer in the `style`. We make the layer with an empty filter. So it does not show up on the map on initialization. With the `mousemove` event we can change the filter so the layer is rendered.  
 
 ```json
- {
+{
     "id": "admin-hover",
-    "type": "fill",
-    "source": "pdok",
-    "source-layer": "admin",
+    "type": "line",
+    "source": "cartiqo",
+    "source-layer": "boundaries",
     "maxzoom": 22,
     "minzoom": 0,
-    "filter": ["==", "name", ""],
+    "filter": ["==", "originalid", ""],
     "paint": {
-        "fill-color" :"#3fa39a"
+        "line-color": "#eeee00",
+        "line-width": 15
     }
-},
+}
 ```
 
 :arrow_forward: Add this to the `style` object. 
@@ -261,52 +268,37 @@ Example of an icon in the `json` file:
 ```
 This means that you can reference an icon by name, such as "airport-15", and our map renderer will reference the JSON file to get data about the icon and then only show the sprite at that specific icon.
 
-In order to create your own sprites and self-host them via HTTP, you need to use the spritezero-cli. See the advanced [[Sprite]] tutorial to make them yourself. 
+For now we can use some sprites from Webmapper. Have a look at 
 
-For now we can use the OpenMaptile sprites. If you have a look at the
-[Openmaptiles Github](https://github.com/openmaptiles/klokantech-basic-gl-style) you can find the available icons and their reference name. 
+https://ta.webmapper.nl/wm/sprites/stb_icons.json
+https://ta.webmapper.nl/wm/sprites/stb_icons.png
 
-Use this sprite source in your `style.json`: 
+To use this sprite source in your `style.json` add the following line about the `sources`: 
 
-    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
-
+    "sprite": "https://ta.webmapper.nl/wm/sprites/stb_icons",
 
 To make a icon in your map we need a layer with type `symbol`:
 
  ```json
  {
-    "id": "poi-park",
+    "id": "poi-cafe-restaurant",
     "type": "symbol",
-    "source": "oms",
-    "source-layer": "poi",
-    "minzoom": 15,
-    "filter": [
-        "all",
-        [
-            "==",
-            "$type",
-            "Point"
-        ],
-        [
-            "in",
-            "subclass",
-            "park",
-            "playground"
-        ]
-    ],
+    "source": "cartiqo",
+    "source-layer": "pois",
+    "filter": ["==", "type", "food_drink"],
     "layout": {
-        "icon-image": "playground_11",
+        "icon-image": "cafe_11",
         "text-padding": 2,
         "text-font": [
             "Lato"
         ],
-        "text-anchor": "center",
-        "text-field":"{name}",
+        "text-anchor": "bottom",
+        "text-field": "{name}",
         "text-offset": [
             0,
-            0.6
+            2
         ],
-        "text-size": 12,
+        "text-size": 10,
         "text-max-width": 9
     },
     "paint": {
@@ -319,18 +311,6 @@ To make a icon in your map we need a layer with type `symbol`:
 ```
 :information_source: In the `layout` we specify the `"icon-image"` to use. This is the reference name that is defined in the sprite.json file. 
 
-
-### Sprite sources:
-
-[Openmaptiles](https://github.com/openmaptiles/klokantech-basic-gl-style)
-
-    "sprite": "https://openmaptiles.github.io/klokantech-basic-gl-style/sprite"
-
-[Maptiler](https://cloud.maptiler.com/maps/basic/)
-
-    "sprite": "https://maps.tilehosting.com/styles/basic/sprite"
-
-
 ##  WebGL support
 
 Do you want a pop-up when someone opens you application and does not have WebGL support? Add the following code to your JavaSript file:
@@ -342,60 +322,3 @@ Do you want a pop-up when someone opens you application and does not have WebGL 
     };
 ```
 
-
-## Add another source
-
-It is possible to add multiple sources to your style. This can be another tile source or a GeoJSON for example. 
-
-## PDOK 
-
-BGT en BRT data. 
-
-https://github.com/PDOK/vectortiles-bgt-brt
-
-https://forum.pdok.nl/t/vector-tiles-brt-en-bgt-via-pdok/1103/12
-
-```
-http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf
-```
-
-## Amsterdam
-
-https://api.data.amsterdam.nl/api/
-
-https://github.com/maptime-ams/vector-tiles-workshop/blob/master/Workshop_Materials/Amsterdam/main.js
-
-https://github.com/maptime-ams/vector-tiles-workshop/wiki
-
-
-```
-https://t1.data.amsterdam.nl/wm/{z}/{x}/{y}.pbf 
-```
-
-## ESRI
-
-http://blogs.esri.nl/de-topografische-basiskaart-een-vertrouwd-beeld-met-nieuwe-technologie/
-
-https://tiles.arcgis.com/tiles/nSZVuSZjHpEZZbRo/arcgis/rest/services/Topo_RD/VectorTileServer/tile/1/0/0.pbf
-
-https://www.arcgis.com/home/item.html?id=c8cb478cd4da4206a56e2a2fba545ccf
-
-## Openmaptiles
-
-https://openmaptiles.com/downloads/europe/netherlands/
-
-
-## Maptiler
-[Maptiler]()
-
-```
-https://maps.tilehosting.com/data/v3.json?key=personalkey
-https://maps.tilehosting.com/data/v3/{z}/{x}/{y}.pbf?key=personalkey"
-```
-## Tilehosting
-
-https://www.tilehosting.com/
-
-```
-https://free.tilehosting.com/data/v3.json?key=*****
-```

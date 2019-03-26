@@ -74,16 +74,20 @@ For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
 
 ```
 "sources": {
-    "pdok":{
+    "cartiqo":{
         "type": "vector",
-        "tiles":  ["http://geodata.nationaalgeoregister.nl/beta/topotiles/{z}/{x}/{y}.pbf"]
+        "tiles":  [
+            "https://ta.webmapper.nl/wm/cartiqo/{z}/{x}/{y}",
+            "https://tb.webmapper.nl/wm/cartiqo/{z}/{x}/{y}",
+            "https://tc.webmapper.nl/wm/cartiqo/{z}/{x}/{y}"
+        ]
     }
 },
 ```
 
 :arrow_forward: Replace `"sources": {...},` with this source object in the `mystyle` object.
 
-:information_source: The source name we give to it is `pdok` 
+:information_source: The source name we give to it is `cartiqo` 
 
 :information_source: The type of source is `vector` and the url to the tiles is given. 
 
@@ -102,15 +106,15 @@ Next we can create layers, accordingly on what layers are available in the vecto
         },
         {
             "id": "admin",
-            "type": "fill",
-            "source": "pdok",
-            "source-layer": "admin",
+            "type": "line",
+            "source": "cartiqo",
+            "source-layer": "boundaries",
             "maxzoom": 22,
             "minzoom": 0,
-            "filter": ["==", "lod1", "province"],
+            "filter": ["==", "type", "province"],
             "paint": {
-                "fill-color" :"#54D8CC",
-                "fill-outline-color": "#ffffff"
+                "line-color": "#54D8CC",
+                "line-width": 5
             }
         }
     ]
@@ -124,7 +128,7 @@ Replace `"layers": [...]` with the code snippet.
 
 :information_source: The `"id"` is a custom name you give to the layer. You can give it any name you like.
 
-:information_source: The `"source"` is the name of the source provided in the beginning of the style object. We called it `"pdok"`.
+:information_source: The `"source"` is the name of the source provided in the beginning of the style object. We called it `"cartiqo"`.
 
 :information_source: The `"source-layer"` is the name of the data layer in the vector tiles. This information is fixed. We provided all the names of the layers for you already. A bit further on we will explain how you can request the vector tile information. 
 
@@ -140,16 +144,14 @@ There are more options you can give to a layer. For example:
 
 We can go on and on with adding layers.
 
-:arrow_forward: Also have a look at the [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
-
-![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
-![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
 
 :arrow_forward: Try adding more layers and styling them!
 
 We can also make use of already existing styles. 
 
-:arrow_forward: Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
+:arrow_forward: Have a look at https://ta.webmapper.nl/wm/styles/topography.json to see a complete styling JSON for getting a map of the Netherlands. 
+
+An alternative style is https://ta.webmapper.nl/wm/styles/data_lines.json
 
 :arrow_forward: Copy this whole object as a variable in your `main.js` and see what happens if you style your map with this. 
 
@@ -164,10 +166,6 @@ We can also make use of already existing styles.
 :link: Make use of the Mapbox style spec: https://www.mapbox.com/mapbox-gl-js/style-spec/ 
 
 :link: Mapbox also provides a lot of examples: https://www.mapbox.com/mapbox-gl-js/example/simple-map/
-
-:link: and use the  [PDOK Vector Tile documentation](https://github.com/PDOK/vectortiles-bgt-brt ) on how the vector tile set is build up.
-
-:link: Use and copy some inspiration from [this complete style.json](http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json)
 
 For inspiration:
 :link: Have a look at https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
@@ -195,35 +193,42 @@ Using Mapbox fonts is possible by adding the glyphs to the style.json:
 
 But you do need your mapbox access token again. 
 
-If you do not want to depend on the Mapbox token we can use free providers or make our own. For example using fonts from openmaptiles:
+If you do not want to depend on the Mapbox token we can use free providers or make our own. For example the fonts we made at Webmapper:
 
-    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+        "glyphs": "https://ta.webmapper.nl/wm/glyphs/{fontstack}/{range}.pbf",
 
-:arrow_forward: Put the glyphs reference in your style object. place `"glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",` above the `sources`.
+:arrow_forward: Put the glyphs reference in your style object. place this above the `sources`.
 
 Now we can add a label layer of type `symbol` :
 
 ```json
 {
-    "id": "Place_labels",
+    "id": "place-labels",
     "type": "symbol",
-    "source": "pdok",
-    "source-layer": "label",
-    "maxzoom": 20,
-    "minzoom": 5,
-    "filter": [">", "z_index", 10000],
+    "source": "cartiqo",
+    "source-layer": "labels",
+    "filter":
+        [
+            "==",
+            "type",
+            "place"
+        ],
+    "minzoom": 8,
+    "maxzoom": 16,
     "layout": {
+        "text-allow-overlap": false,
+        "text-padding": 1,
+        "text-size": 16,
+        "text-font":  ["Lato"],
         "text-field": "{name}",
-        "text-font": ["Open Sans Regular"],
-        "text-size": 20,
-        "text-padding": 5,
-        "text-allow-overlap": false
     },
     "paint": {
-        "text-opacity": 1,
-        "text-color": "#535353"
+        "text-halo-blur": 0.5,
+        "text-color":"#1d464d",
+        "text-halo-width": 1,
+        "text-halo-color": "#fff"
     }
-}
+}      
 ```
 
 :arrow_forward: Add this layer at the end of your style object. 
@@ -232,12 +237,11 @@ There are a lot of options to style your labels. Have a look at :https://www.map
 
 The most important is `"text-field" : "{name}"`. This takes the `name` attribute to assign the label text.
 
-Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is available at our glyphs link.
+Then `"text-font":"["LAto"]` gets the Lato font which is available at our glyphs link.
 
 `"text-size"` and `"text-color"` are also very important! 
 
-:arrow_forward: Add labels to your map! Use the PDOK labels. In the [PDOK vector Tile Documentation](https://github.com/PDOK/vectortiles-bgt-brt) you can find the layer name. 
-
+:arrow_forward: Add the labels to your map which you need!
 
 ## Some styling tips.
 
