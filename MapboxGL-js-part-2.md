@@ -147,6 +147,29 @@ We can go on and on with adding layers.
 
 :arrow_forward: Try adding more layers and styling them!
 
+For example:
+
+```json
+{
+    "id": "buildings",
+    "type": "fill",
+    "source": "cartiqo",
+    "source-layer":"builtup",
+    "paint": {
+        "fill-color": "#f37788",
+        "fill-outline-color": "#ffffff"
+    }
+}
+```
+
+### Available layers and types:
+
+
+
+
+
+
+
 We can also make use of already existing styles. 
 
 :arrow_forward: Have a look at https://ta.webmapper.nl/wm/styles/topography.json to see a complete styling JSON for getting a map of the Netherlands. 
@@ -237,7 +260,17 @@ There are a lot of options to style your labels. Have a look at :https://www.map
 
 The most important is `"text-field" : "{name}"`. This takes the `name` attribute to assign the label text.
 
-Then `"text-font":"["LAto"]` gets the Lato font which is available at our glyphs link.
+Then `"text-font":"["Lato"]` gets the Lato font which is available at our glyphs link.
+
+Other fonts available at Webmapper are:
+
+* `Comfortaa`
+* `DosisLight`
+* `Giraffey`
+* `Lato`
+* `LatoSemi`
+* `Open Sans Regular`
+* `RalewayBold`
 
 `"text-size"` and `"text-color"` are also very important! 
 

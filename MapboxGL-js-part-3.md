@@ -245,7 +245,7 @@ A sprite is a single image containing all icons included in a style. Sprites are
 
 Your style requires the image sprites used for patterns and icons.
 
-    "sprite": "http://openmaptiles.org/sprites/"
+    "sprite": "https://ta.webmapper.nl/wm/sprites/wm_sprite",
 
 The link contains 2 files:
 
@@ -253,6 +253,11 @@ The link contains 2 files:
 * a json file with the x and y location and reference name to the images. 
 
 The 2 files have the same file name. 
+
+Have a look at:
+
+https://ta.webmapper.nl/wm/sprites/wm_sprite.json
+https://ta.webmapper.nl/wm/sprites/wm_sprite.png
 
 Example of an icon in the `json` file: 
 
@@ -268,14 +273,10 @@ Example of an icon in the `json` file:
 ```
 This means that you can reference an icon by name, such as "airport-15", and our map renderer will reference the JSON file to get data about the icon and then only show the sprite at that specific icon.
 
-For now we can use some sprites from Webmapper. Have a look at 
-
-https://ta.webmapper.nl/wm/sprites/stb_icons.json
-https://ta.webmapper.nl/wm/sprites/stb_icons.png
 
 To use this sprite source in your `style.json` add the following line about the `sources`: 
 
-    "sprite": "https://ta.webmapper.nl/wm/sprites/stb_icons",
+    "sprite": "https://ta.webmapper.nl/wm/sprites/wm_sprite",
 
 To make a icon in your map we need a layer with type `symbol`:
 
