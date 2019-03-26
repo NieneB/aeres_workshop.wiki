@@ -66,10 +66,10 @@ The section `Share` gives you a url with a full working map. All hosted by Mapbo
 
 My map url:
 
-    https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
+https://api.mapbox.com/styles/v1/nieneb/cjg3h8yp80oi82rldxukpu0oi.html?fresh=true&title=true&access_token=<AccesToken>#7.5/52.885332/6.282427/2
 
 
-At the section `Use` there are 2 lines of code which we will be using in the next step [[MapboxGL js part 1]]with the Mapbox-GL.js library.
+At the section `Use` there are 2 lines of code which we will be using in the next step when we set up our own map with the Mapbox-GL.js library.
 
 * Your Access token
 * Style Url

@@ -1,8 +1,9 @@
 
 # Making a map with HTML and JavaScript
 
-We will start with the most basic form of using MapboxGL.js using their already provided styles. In order to use the default styles and data we need a Mapbox token. Later on we will use MapboxGL.js without this token, because we will use our own data and styles! 
+Here we will set up our own web page with a Mapbox GL.js map from scratch. 
 
+For the map we will first use a Mapbox provided style and later add our own style created at Mapbox Studio. In order to use these styles and data we need a Mapbox token. 
 
 :link: If you are not that comfortable with HTML, CSS and JavaScript yet, this [Making a Web page](https://github.com/NieneB/Webmapping_for_beginners/wiki/Making-a-web-page) tutorial will help you along!
 
@@ -171,9 +172,11 @@ In step 1 [[Mapbox Studio]] we created our own styled map. We can also use this 
 
 :arrow_forward: Replace the style url with your own style url. 
 
-You can find this url on your Mapbox account under `Share, develop & use` . 
+You can find this url on your Mapbox account under `Share & use`.
 
-![](img/share.png)
+:arrow_forward: Go to the `use` tab and copy the style url.
+
+![](img/shareuse.png)
 
 ```js
  mapboxgl.accessToken = '<YourAccess token>';
@@ -190,6 +193,15 @@ You can find this url on your Mapbox account under `Share, develop & use` .
 
 :arrow_forward: Refresh your browser and see your own Mapbox Studio Map! 
 
+
+:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/tree/master/mapbox-gl-js-part-1)
+
+
+This style and the source for the data are hosted by Mapbox. You can start using Mapbox services for free. But when hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan. 
+
+In the next step we will learn how to use the Mapbox GL.js library without the Mapbox token, because we will use our own data and styles!
+
+:arrow_right: Next Setting up our own style with [[MapboxGL js part 2]]
 
 ### Problems?
 
@@ -210,7 +222,3 @@ The `Console` logs any errors or comments!
 :arrow_forward: Go to the tab `Web Console` to see if it reports anything useful for you.
 
 Fix your problems! 
-
-:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/tree/master/mapbox-gl-js-part-1)
-
-:arrow_right: Next Setting up our own style with [[MapboxGL js part 2]]
