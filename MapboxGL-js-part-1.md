@@ -9,8 +9,6 @@ For the map we will first use a Mapbox provided style and later add our own styl
 
 :arrow_right: If you already know some HTML, CSS and JavaScript, you can start immediately with this tutorial and read through the HTML explanations. 
 
-:arrow_right: Feel real confident? Just skip [Setting up the basics](#setting-up-the-basics) and go to [Setting up mapboxGL.js](#setting-up-mapboxgl.js)
-
 ## Setting up the basics 
 
 ### HTML 
@@ -159,14 +157,9 @@ A default Mapbox style contains all the elements we need for a map:
 
 :information_source: `zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
 
-:arrow_forward: Refresh the file in your browser and you will see your map!
+:arrow_forward: Refresh the file in your browser and you will see the Mapbox Street map!
 
-Something like this:
-
-![](img/1_mapboxgl_basic_style.png)
-
-
-## Use your Mapbox studio hosted style!
+## Use your Mapbox studio hosted style.
 
 In step 1 [[Mapbox Studio]] we created our own styled map. We can also use this instead of the standard supplied Mapbox styles. 
 
@@ -193,10 +186,6 @@ You can find this url on your Mapbox account under `Share & use`.
 
 :arrow_forward: Refresh your browser and see your own Mapbox Studio Map! 
 
-
-:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/tree/master/mapbox-gl-js-part-1)
-
-
 This style and the source for the data are hosted by Mapbox. You can start using Mapbox services for free. But when hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan. 
 
 In the next step we will learn how to use the Mapbox GL.js library without the Mapbox token, because we will use our own data and styles!
@@ -222,3 +211,5 @@ The `Console` logs any errors or comments!
 :arrow_forward: Go to the tab `Web Console` to see if it reports anything useful for you.
 
 Fix your problems! 
+
+:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/tree/master/mapbox-gl-js-part-1)

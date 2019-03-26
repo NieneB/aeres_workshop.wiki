@@ -120,6 +120,8 @@ Next we can create layers, accordingly on what layers are available in the vecto
 
 Replace `"layers": [...]` with the code snippet. 
 
+:arrow_forward: Refresh the file in your browser and see your custom map!
+
 :information_source: The `"id"` is a custom name you give to the layer. You can give it any name you like.
 
 :information_source: The `"source"` is the name of the source provided in the beginning of the style object. We called it `"pdok"`.
@@ -170,6 +172,73 @@ We can also make use of already existing styles.
 For inspiration:
 :link: Have a look at https://www.mapbox.com/resources/guide-to-map-design-part-1.pdf
 
+## Glyphs & Fonts
+
+In order to add labels we need a font. Fonts have also to be converted to `pbf`, in order to render them with WebGL, these are called Glyphs. Mapbox provides some fonts glyphs but then there are also some open source alternatives and of course we can host them ourselves. (see Advanced [[Glyps]], [[Fonts]])
+
+We add the `glyphs` reference at the top of our style specification. 
+
+```js
+{
+    "version": 8,
+    "name": "Mijn eigen Stijl",
+    "sprite": "url",
+    "glyphs": "url/{fontstack}/{range}.pbf",
+    "sources": {...},
+    "layers": [...]
+}
+```
+
+Using Mapbox fonts is possible by adding the glyphs to the style.json:
+
+    "glyphs": "mapbox://fonts/openmaptiles/{fontstack}/{range}.pbf",
+
+But you do need your mapbox access token again. 
+
+If you do not want to depend on the Mapbox token we can use free providers or make our own. For example using fonts from openmaptiles:
+
+    "glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",
+
+:arrow_forward: Put the glyphs reference in your style object. place `"glyphs": "http://fonts.openmaptiles.org/{fontstack}/{range}.pbf",` above the `sources`.
+
+Now we can add a label layer of type `symbol` :
+
+```json
+{
+    "id": "Place_labels",
+    "type": "symbol",
+    "source": "pdok",
+    "source-layer": "label",
+    "maxzoom": 20,
+    "minzoom": 5,
+    "filter": [">", "z_index", 10000],
+    "layout": {
+        "text-field": "{name}",
+        "text-font": ["Open Sans Regular"],
+        "text-size": 20,
+        "text-padding": 5,
+        "text-allow-overlap": false
+    },
+    "paint": {
+        "text-opacity": 1,
+        "text-color": "#535353"
+    }
+}
+```
+
+:arrow_forward: Add this layer at the end of your style object. 
+
+There are a lot of options to style your labels. Have a look at :https://www.mapbox.com/mapbox-gl-js/style-spec#layers-symbol 
+
+The most important is `"text-field" : "{name}"`. This takes the `name` attribute to assign the label text.
+
+Then `"text-font":"["Open Sans Regular"]` gets the Open Sans font which is available at our glyphs link.
+
+`"text-size"` and `"text-color"` are also very important! 
+
+:arrow_forward: Add labels to your map! Use the PDOK labels. In the [PDOK vector Tile Documentation](https://github.com/PDOK/vectortiles-bgt-brt) you can find the layer name. 
+
+
 ## Some styling tips.
 
 * The order of the layers in your `style` is the order of drawing. So first defined layer, "background", is drawn first, the next layer is drawn on top, etc. 
@@ -186,6 +255,8 @@ In [[MapboxGL js part 3]] we give you more information about the possibilities o
 * WebGL support
 * Glyphs & Fonts
 * Sprites & Icons
+
+:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/tree/master/mapbox-gl-js-part-2)
 
 :arrow_right: Go to the next step [[MapboxGL js part 3]] for more advanced mapping!
 
