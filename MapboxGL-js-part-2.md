@@ -70,7 +70,7 @@ var map = new mapboxgl.Map({
 
 ## Sources
 
-For now we start with 1 source, namely our vector tiles that are hosted by PDOK:
+For now we start with 1 source, namely our vector tiles that are hosted by Webmapper:
 
 ```
 "sources": {
