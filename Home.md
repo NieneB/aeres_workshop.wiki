@@ -1,8 +1,8 @@
-# Welcome to the MGI Workshop into Vector Tiles! The future of Web Maps! 
+# Welcome to the Workshop Vector Tiles!
 
 ## Presentation
 
-This workshop will start with a [presentation](https://nieneb.github.io/mgi_workshop/) to introduce the basic concepts that are needed to do this workshop.
+This workshop will start with a [presentation](https://nieneb.github.io/aeres_workshop/) to introduce the basic concepts that are needed to do this workshop.
 
 ## Workshop beschrijving
 
