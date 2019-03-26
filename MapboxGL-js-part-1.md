@@ -101,8 +101,8 @@ Your HTML file should look like this:
 <html>
   <head>
     <title>My first MapboxGL map</title>  
-    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.js'></script>
-    <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet'/>
+    <script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.53.1/mapbox-gl.js'></script>
+    <link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.53.1/mapbox-gl.css' rel='stylesheet'/>
     <link rel="stylesheet" href="main.css"/>
   </head>
   <body>
@@ -164,7 +164,6 @@ Something like this:
 
 ![](img/1_mapboxgl_basic_style.png)
 
-:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/02_eigen_kaart.html)
 
 ## Use your Mapbox studio hosted style!
 
@@ -211,5 +210,7 @@ The `Console` logs any errors or comments!
 :arrow_forward: Go to the tab `Web Console` to see if it reports anything useful for you.
 
 Fix your problems! 
+
+:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/tree/master/mapbox-gl-js-part-1)
 
 :arrow_right: Next Setting up our own style with [[MapboxGL js part 2]]

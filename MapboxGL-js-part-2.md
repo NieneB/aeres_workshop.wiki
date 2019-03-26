@@ -124,7 +124,6 @@ There are more options you can give to a layer. For example:
  - minzoom
  - maxzoom
 
-
 We can go on and on with adding layers.
 
 :arrow_forward: Have a look at http://geodata.nationaalgeoregister.nl/beta/topotiles-viewer/styles/achtergrond.json to see a complete styling JSON for getting a map of the Netherlands. 
@@ -133,66 +132,6 @@ We can go on and on with adding layers.
 
 ![pdok tiles 1](https://github.com/PDOK/vectortiles-bgt-brt/raw/master/img/schema_1.png)
 ![pdok tiles](https://raw.githubusercontent.com/PDOK/vectortiles-bgt-brt/master/img/schema_2.png)
-
-## Adding a GeoJSON
-We can add multiple sources to our style spec. Let's add some points from the GeoJSON. 
-
-### Make a GeoJSON
-
-:arrow_forward: In the `main.js` make a GeoJSON object
-
-```js
-
-// Make a GEOJSON
-var wurjson = {
-    "type": "FeatureCollection",
-    "name": "15yrMGI",
-    "crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-    "features": [
-        { "type": "Feature", "properties": { "fid": 0, "height": 60 }, "geometry": { "type": "Point", "coordinates": [5.66647, 51.98514] } },
-        { "type": "Feature", "properties": { "fid": 1, "height": 45 }, "geometry": { "type": "Point", "coordinates": [5.66801, 51.9864] } },
-        { "type": "Feature", "properties": { "fid": 2, "height": 100 }, "geometry": { "type": "Point", "coordinates": [5.66361, 51.98531] } },
-        { "type": "Feature", "properties": { "fid": 3, "height": 30 }, "geometry": { "type": "Polygon", "coordinates": [[[5.66554, 51.98675], [5.66832, 51.9875], [5.66778, 51.98825], [5.66602, 51.98779], [5.66591, 51.98784], [5.66501, 51.98758], [5.66498, 51.98753], [5.66554, 51.98675]]] } }
-    ]
-};
-```
-
-### Add extra layers
-
-We can add extra Sources and Layers to the map, after the style is loaded. 
-
-```js
-
-// On Load add GeoJSON SOURCE and LAYER
-map.on('load', function (e) {
-    // ADD GEOJSON SOURCE
-    map.addSource('punten', {
-        'type': 'geojson',
-        'data': wurjson
-    });
-    // ADD an extra layer
-    map.addLayer({
-        'id': 'geojson-points',
-        'type': 'circle',
-        'source': 'punten',
-        'layout': {},
-        'paint': {
-            'circle-color': '#000fff',
-            'circle-radius': 10
-        }
-    });
-});
-```
-
-:arrow_forward: Create a function `map.on('load, function(){})` in your `main.js` file to add the GeoJSON object.
-
-:information_source: with `map.addSource` we add an extra source to the map. 
-
-:information_source: `map.addLayer` adds an extra layer to the map, **on top off** the map. 
-
-:link: Read about GeoJSON format [ here](http://geojson.org/)
-
-:arrow_forward: Make your own GeoJSON [here](geojson.io)
 
 ## Make a beautiful map visualization. 
 
