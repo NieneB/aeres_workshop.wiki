@@ -399,4 +399,3 @@ https://www.tilehosting.com/
 ```
 https://free.tilehosting.com/data/v3.json?key=*****
 ```
-Want to make your own tiles? Check out the advanced part. 
