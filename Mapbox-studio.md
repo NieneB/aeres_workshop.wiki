@@ -1,6 +1,7 @@
 # Mapbox studio
 
 [Mapbox Studio](https://www.mapbox.com/mapbox-studio/) is a good place to start making beautiful cartographic visualisations! 
+
 You can start using Mapbox Studio for free. But Mapbox Studio is not open source. When hosting a lot of your data on their services or using their service for commercial goals Mapbox has a pricing plan. 
 
 :link: A open source alternative to Mapbox Studio is [Maputnik](https://maputnik.github.io/).
@@ -13,60 +14,39 @@ Now you have yourself a Mapbox Access Token.
 
 :link: Need help?  [https://www.mapbox.com/help/studio-manual/](https://www.mapbox.com/help/studio-manual/)
 
-## Datasets & Tilesets
-We will start with uploading our own data.
+## Styling
 
-:arrow_forward:Go to `Tilesets` and add the `gemeenten2017.geojson` data from the workshop materials. 
+We will start with re-styling one of Mapbox maps. Mapbox already has the vector tile sources available and some general styles for you to start from.The data behind this is Open Street Map data.   
 
-Mapbox Studio will now create your vector tile set from the GeoJSON. This can take a few minutes. It will show a pop-up when it is done. 
+:arrow_forward:Go to `Styles` and click on `New Style`
 
-![](img/notification.png)
+:arrow_forward: Choose one of the already existing styles. 
 
-:arrow_forward: When loaded, click on the `gemeenten` set.  
-
-You will see a overview of the dataset we just created:
-
-![](img/details.png)
-
-The details show the attributes available in your tileset. 
-
-![](img/layer_details.png)
+:arrow_forward: Follow the walk through that Mapbox Studio offers.
 
 
-> #### Datasets vs. tilesets
-> Datasets and tilesets are two different types of files that you can create when uploading data to your Mapbox account.
-> Datasets provide access to feature geometries (points, lines, and polygons) and properties (attributes), both of which can be edited in the Mapbox Studio dataset editor or through the Mapbox Datasets API.
-> Tilesets are lightweight collections of vector data that are optimized for rendering and are not editable but can be styled in the Mapbox Studio style editor.
+On the right you see the general settings of your map. 
 
-## Style
+Have a look at the values in the `Map position`
 
-Let's style our data. 
+![](img/map_position1.png)
 
-:arrow_forward: Go to `Styles` and create a new style. Start with a blank one or a already existing one. 
+:arrow_forward: Change the map view to the Netherlands by using the search options on the right of the screen. 
 
-Mapbox Studio provides you with a few ready to go styles to get you started. The data behind this is Open Street Map data.  
+:arrow_forward: Now lock the position of the map. This will make sure your map will be opened at this location.
 
+If you look at `Style reference` you will find an overview of the tile sources used and the data layers available. 
 
-I choose an empty style:
+Under `font` and `images` you find which fonts and icon images are available from Mapbox. 
 
-![](img/new_style.png)
+On the left you see the layers in the map wich are added and styled. The icon shows if you are styling a polygon, line, point or label. Here you can change the style per layer or per layer group. 
 
-:arrow_forward: Add your Tilesets to the map.
-
-Note, the geometries of the municipalities are polygons. Give them some color too. 
-
-:arrow_forward: Change the map view to the Netherlands. 
-
-![](img/map_position.png)
-
-:arrow_forward: Spend some minutes on creating a nice style.
-
-You can add some OSM layers, labels. Just explore the possibilities of Mapbox Studio. 
+:arrow_forward: Spend some minutes on changing the style to your design.
 
 ## Terms
 
-A *Tileset* is the same as *Vector Tile* source. Here we created a Vector Tile set with just 1 data layer. Later we will use Vector Tile Sets which contain multiple layers, like roads, landuse, water. These *Data Layers* in the Vector Tiles contain geometries and attributes.  
-A *Style Layer* is a layer that is visualized on your map. We can style data layers multiple times. So one Data Layer can create multiple Style Layers. Like road_fill, road 
+A *Tileset* is the same as *Vector Tile* source. This Vector Tile set can contain multiple layers, like roads, landuse, water. These *Data Layers* in the Vector Tiles contain geometries and attributes.  
+A *Style Layer* is a layer that is visualized on your map. We can style data layers multiple times. So one Data Layer can create multiple Style Layers. Like road_fill, road. Or we can simply not style a layer then it won't be visible.
 
 ## Publish! Share Develop use
 

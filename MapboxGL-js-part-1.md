@@ -79,8 +79,8 @@ Now we will add the JavaScrip Library MapboxGL.js.
 
 
 ``` html
-<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.js'></script>
-<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.45.0/mapbox-gl.css' rel='stylesheet' />
+<script src='https://api.tiles.mapbox.com/mapbox-gl-js/v0.53.1/mapbox-gl.js'></script>
+<link href='https://api.tiles.mapbox.com/mapbox-gl-js/v0.53.1/mapbox-gl.css' rel='stylesheet' />
 ```
 
 :arrow_forward: Include the JavaScript and CSS files in the `<head>` of your HTML file.
@@ -158,14 +158,13 @@ A default Mapbox style contains all the elements we need for a map:
 
 :information_source: `zoom`,`pitch` , `bearing` and `center` set the starting position of our map when opening it the first time. Now pointing to Amsterdam. 
 
-
 :arrow_forward: Refresh the file in your browser and you will see your map!
 
 Something like this:
 
 ![](img/1_mapboxgl_basic_style.png)
 
-
+:no_entry_sign: [Solution](https://github.com/NieneB/aeres_workshop/02_eigen_kaart.html)
 
 ## Use your Mapbox studio hosted style!
 
@@ -212,6 +211,5 @@ The `Console` logs any errors or comments!
 :arrow_forward: Go to the tab `Web Console` to see if it reports anything useful for you.
 
 Fix your problems! 
-
 
 :arrow_right: Next Setting up our own style with [[MapboxGL js part 2]]
