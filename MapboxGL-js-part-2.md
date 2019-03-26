@@ -165,7 +165,7 @@ For example:
 ### Available layers and types:
 
 
-
+![img](./img/layers_types_cartiqo.png)
 
 
 
